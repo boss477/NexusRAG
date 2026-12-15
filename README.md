@@ -54,13 +54,16 @@ The detailed plan is in [docs/30-day-plan.md](docs/30-day-plan.md). Days 1 to 12
 python -m venv .venv
 # Windows: .venv\Scripts\activate
 # Linux/macOS: source .venv/bin/activate
-pip install -e ".[dev]"
+pip install -e ".[dev,qdrant]"
 copy .env.example .env       # Windows
 # cp .env.example .env       # Linux/macOS
+docker compose up -d         # Qdrant and Redis
 uvicorn app.main:app --reload
 ```
 
-Open http://localhost:8000/docs.
+Open http://localhost:8000/docs. Semantic search needs a running Qdrant, which
+`docker compose up -d` starts. For real cross-encoder reranking, also install the
+`reranker` extra: `pip install -e ".[reranker]"`.
 
 ## Current status
 
