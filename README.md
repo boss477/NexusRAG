@@ -61,8 +61,8 @@ docker compose up -d         # Qdrant and Redis
 uvicorn app.main:app --reload
 ```
 
-Open http://localhost:8000/docs. Semantic search needs Qdrant running; without it the readiness
-check reports Qdrant as unavailable. For real cross-encoder reranking, also install the
+Open http://localhost:8000/docs. Semantic search needs a running Qdrant, which
+`docker compose up -d` starts. For real cross-encoder reranking, also install the
 `reranker` extra: `pip install -e ".[reranker]"`.
 
 ## Current status
