@@ -12,7 +12,7 @@ Each day adds one tested vertical slice.
   <a href="https://github.com/boss477/NexusRAG/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/boss477/NexusRAG/actions/workflows/tests.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="license: MIT" src="https://img.shields.io/badge/license-MIT-1d3fbf"></a>
   <img alt="python: 3.11+" src="https://img.shields.io/badge/python-3.11%2B-1d3fbf?logo=python&logoColor=white">
-  <a href="docs/30-day-plan.md"><img alt="days built: 12 of 30" src="https://img.shields.io/badge/days%20built-12%20of%2030-e03a2f"></a>
+  <a href="docs/30-day-plan.md"><img alt="days built: 13 of 30" src="https://img.shields.io/badge/days%20built-13%20of%2030-e03a2f"></a>
   <a href="https://boss477.github.io/NexusRAG/"><img alt="website: boss477.github.io" src="https://img.shields.io/badge/website-boss477.github.io-1d3fbf"></a>
 </p>
 
@@ -31,8 +31,9 @@ Each day adds one tested vertical slice.
 | **Keyword search** | BM25 on SQLite FTS5 | Day 10 |
 | **Fusion** | Reciprocal Rank Fusion over dense and sparse results | Day 11 |
 | **Reranking** | A cross-encoder over the fused candidates | Day 12 |
+| **Orchestration** | A typed LangGraph state, bounded retries and a trace entry for every node | Day 13 |
 
-Next: LangGraph state, the router agent, corrective grading, generation and grounding. The full
+Next: the router agent, corrective grading, generation and grounding. The full
 plan is in [docs/30-day-plan.md](docs/30-day-plan.md).
 
 ## Planned architecture
@@ -46,7 +47,7 @@ Query -> Router -> Hybrid Retrieval -> Correction -> Generation
 
 ## 30-day roadmap
 
-The detailed plan is in [docs/30-day-plan.md](docs/30-day-plan.md). Days 1 to 12 are complete and published.
+The detailed plan is in [docs/30-day-plan.md](docs/30-day-plan.md). Days 1 to 13 are complete and published.
 
 ## Quick start
 
@@ -67,7 +68,7 @@ Open http://localhost:8000/docs. Semantic search needs a running Qdrant, which
 
 ## Current status
 
-Days 1 to 12 are complete: ingestion, embeddings, semantic and keyword retrieval, RRF fusion, and reranking. Day 12 is documented in [docs/day-12-rerank.md](docs/day-12-rerank.md).
+Days 1 to 13 are complete: ingestion, embeddings, semantic and keyword retrieval, RRF fusion, reranking and the LangGraph state. Day 13 is documented in [docs/day-13-langgraph-state.md](docs/day-13-langgraph-state.md).
 
 Decisions are recorded in [docs/](docs/).
 

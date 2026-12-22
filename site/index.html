@@ -38,7 +38,7 @@
           <a class="link" href="#days">See the thirty days</a>
         </div>
       </div>
-      <figure class="hero__figure"><b class="num">12</b><figcaption>of 30 days built and tested</figcaption></figure>
+      <figure class="hero__figure"><b class="num">13</b><figcaption>of 30 days built and tested</figcaption></figure>
     </section>
   </div>
 </div>
@@ -64,9 +64,9 @@
     <h2>Pick a day, see its slice</h2>
     <ol class="days__index" aria-label="The thirty days"></ol>
     <div class="days__chosen" aria-live="polite">
-      <b class="num" data-day-num aria-hidden="true">12</b>
-      <h3 data-day-title>Day 12, cross-encoder reranking</h3>
-      <p data-day-meta>Core RAG foundation. Built and tested.</p>
+      <b class="num" data-day-num aria-hidden="true">13</b>
+      <h3 data-day-title>Day 13, LangGraph state</h3>
+      <p data-day-meta>Agentic and corrective RAG. Built and tested.</p>
     </div>
   </div>
 </section>
@@ -118,7 +118,7 @@ uvicorn app.main:app --reload</code></pre>
     <ul>
       <li><a class="link" href="https://github.com/boss477/NexusRAG">Repository</a></li>
       <li><a class="link" href="https://github.com/boss477/NexusRAG/blob/main/docs/30-day-plan.md">The 30-day plan</a></li>
-      <li><a class="link" href="https://github.com/boss477/NexusRAG/blob/main/docs/day-12-rerank.md">Day 12 notes</a></li>
+      <li><a class="link" href="https://github.com/boss477/NexusRAG/blob/main/docs/day-13-langgraph-state.md">Day 13 notes</a></li>
     </ul>
     <small>Built in public by boss477.</small>
   </div>
@@ -128,7 +128,7 @@ uvicorn app.main:app --reload</code></pre>
 (() => {
   const phases = [[6, 'Foundation'], [12, 'Core RAG foundation'], [21, 'Agentic and corrective RAG'], [27, 'Multimodal and memory'], [30, 'Evaluation and production']];
   const titles = ['repository foundation', 'foundation hardening', 'canonical document contracts', 'document loaders', 'sentence-aware chunking', 'embedding provider interface', 'Gemini Embedding 2', 'EmbeddingGemma 2 and local multimodal embeddings', 'Qdrant indexing', 'keyword retrieval', 'hybrid retrieval', 'cross-encoder reranking', 'LangGraph state', 'Router Agent', 'Laya decision adapter', 'Vega decision adapter', 'corrective grading', 'sentence-level correction', 'query rewriting and retry', 'generation and grounding', 'reflection loop', 'OCR and visual documents', 'audio and video', 'SQL and tabular retrieval', 'memory storage and recall', 'duplicate detection', 'sleep-phase consolidation', 'RAGAS and LangSmith', 'reliability and operations', 'release'];
-  const built = 12;
+  const built = 13;
   const list = document.querySelector('.days__index');
   const num = document.querySelector('[data-day-num]'), title = document.querySelector('[data-day-title]'), meta = document.querySelector('[data-day-meta]');
   const pick = (n) => {

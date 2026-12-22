@@ -23,3 +23,7 @@ One entry per daily slice. The plan for the remaining days is in
 - Day 10: Keyword retrieval ([notes](docs/day-10-keyword.md))
 - Day 11: Hybrid retrieval ([notes](docs/day-11-hybrid.md))
 - Day 12: Cross-encoder reranking ([notes](docs/day-12-rerank.md))
+
+## Days 13 and on
+
+- Day 13: LangGraph state ([notes](docs/day-13-langgraph-state.md))
