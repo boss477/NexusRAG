@@ -27,3 +27,4 @@ One entry per daily slice. The plan for the remaining days is in
 ## Days 13 and on
 
 - Day 13: LangGraph state ([notes](docs/day-13-langgraph-state.md))
+- Day 14: Router agent ([notes](docs/day-14-router.md))
