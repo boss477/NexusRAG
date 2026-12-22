@@ -189,6 +189,11 @@ Background:
 - Add OCR text, layout, table, formula, and bounding-box metadata.
 - Keep standard PDF extraction as fallback.
 
+- Split complex questions into sub-questions and answer each with its own retrieval.
+- Add HyDE-style query expansion: embed a hypothetical answer alongside the query.
+- Add parent-child chunks: match on small chunks, return their larger parent for context.
+- Add contextual chunk enrichment: prepend document context to each chunk before indexing.
+
 ### Day 23 — Audio and video
 
 - Add Whisper transcripts.
@@ -196,11 +201,17 @@ Background:
 - Add video frame metadata and sampled-frame OCR.
 - Index multimodal chunks through the same contract.
 
+- Add a semantic answer cache that reuses answers for questions with the same meaning.
+- Add per-user access control so each user only retrieves documents they are allowed to see.
+
 ### Day 24 — SQL and tabular retrieval
 
 - Add CSV/XLSX ingestion to SQLite.
 - Route aggregations to SQL instead of embeddings.
 - Add SQL citation metadata.
+
+- Add a RAGAS quality gate in CI: a small test set runs on every push and fails the build when scores drop.
+- Add prompt-injection defence: flag retrieved text that tries to give the model orders, with tests.
 
 ### Day 25 — Memory storage and recall
 
@@ -208,6 +219,9 @@ Background:
 - Store user/agent facts, preferences, events, and summaries.
 - Add semantic and keyword memory recall.
 - Keep memory separate from authoritative documents.
+
+- Add ColPali-style visual page search over page images, so charts and scanned tables are found directly.
+- Add an MCP server that exposes NexusRAG search and answers as tools for coding agents.
 
 ### Day 26 — Duplicate detection
 
@@ -245,6 +259,7 @@ Background:
 - Extract entities and relations behind a provider boundary, with an in-memory graph store by default.
 - Route multi-hop questions to the graph and fuse its hits into RRF with chunk citations.
 - Run end-to-end integration tests.
+- Publish a design write-up in `docs/` covering the design choices and the measured numbers.
 - Validate Docker deployment.
 - Document configuration and model choices.
 - Record benchmark results and known limitations.

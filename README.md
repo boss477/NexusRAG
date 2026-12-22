@@ -50,6 +50,9 @@ Query -> Router -> Hybrid Retrieval -> Correction -> Generation
 ## 30-day roadmap
 
 The detailed plan is in [docs/30-day-plan.md](docs/30-day-plan.md). Days 1 to 15 are complete and published.
+From Day 22 the plan also adds query decomposition and HyDE, parent-child and contextual chunks,
+a semantic answer cache, per-user access control, a RAGAS quality gate in CI, prompt-injection
+defence, visual page search, an MCP server, knowledge-graph retrieval and a design write-up.
 
 ## Quick start
 
