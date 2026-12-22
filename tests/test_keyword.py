@@ -1,8 +1,8 @@
 import sqlite3
+from uuid import uuid4
 
 from app.retrieval import KeywordIndex
 from app.schemas.documents import DocumentChunk, Modality
-from uuid import uuid4
 
 
 def test_keyword_index_incremental_search() -> None:

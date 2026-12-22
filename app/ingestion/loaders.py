@@ -1,13 +1,12 @@
+from collections.abc import Iterator
 from hashlib import sha256
 from pathlib import Path
-from typing import Iterator
 
 from docx import Document as DocxDocument
 from pypdf import PdfReader
 
 from app.ingestion.chunking import chunk_text
 from app.schemas.documents import CitationLocation, Document, DocumentChunk, Modality
-
 
 SUPPORTED_EXTENSIONS = {".txt", ".md", ".markdown", ".pdf", ".docx"}
 

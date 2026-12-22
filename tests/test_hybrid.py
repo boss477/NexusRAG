@@ -15,7 +15,7 @@ def test_rrf_deduplicates_and_rewards_cross_retriever_hits() -> None:
     semantic = hit("semantic", 0.99)
     keyword = hit("keyword", 100.0)
     fused = rrf_fuse([[shared, semantic], [keyword, shared]], limit=3)
-    assert [item.chunk.text for item in fused][0] == "shared"
+    assert next(item.chunk.text for item in fused) == "shared"
     assert len({item.chunk.chunk_id for item in fused}) == 3
     assert all(item.score <= 2 / 61 for item in fused)
 

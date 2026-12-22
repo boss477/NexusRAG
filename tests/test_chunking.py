@@ -1,3 +1,5 @@
+import itertools
+
 import pytest
 
 from app.ingestion.chunking import chunk_text
@@ -11,7 +13,7 @@ def test_chunking_prefers_sentence_boundaries() -> None:
 def test_chunking_adds_overlap() -> None:
     chunks = chunk_text("One. Two. Three. Four.", max_chars=12, overlap=4)
     assert len(chunks) > 1
-    assert any(set(left.split()) & set(right.split()) for left, right in zip(chunks, chunks[1:]))
+    assert any(set(left.split()) & set(right.split()) for left, right in itertools.pairwise(chunks))
 
 
 def test_chunking_validates_overlap() -> None:
