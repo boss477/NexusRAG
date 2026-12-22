@@ -28,6 +28,7 @@ Adaptive retrieval
   ├── SQL search
   ├── multimodal search
   ├── memory recall
+  ├── knowledge-graph search
   └── Tavily web fallback
   ↓
 RRF fusion → cross-encoder reranking
@@ -238,8 +239,11 @@ Background:
 - Add timeouts, rate limits, caching, and structured errors.
 - Test provider failures, empty retrieval, OCR failures, and retry exhaustion.
 
-### Day 30 — Release
+### Day 30 — Graph retrieval and release
 
+- Add a knowledge-graph retrieval route for questions that join facts across documents.
+- Extract entities and relations behind a provider boundary, with an in-memory graph store by default.
+- Route multi-hop questions to the graph and fuse its hits into RRF with chunk citations.
 - Run end-to-end integration tests.
 - Validate Docker deployment.
 - Document configuration and model choices.
