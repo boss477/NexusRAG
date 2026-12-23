@@ -12,7 +12,7 @@ Each day adds one tested vertical slice.
   <a href="https://github.com/boss477/NexusRAG/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/boss477/NexusRAG/actions/workflows/tests.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="license: MIT" src="https://img.shields.io/badge/license-MIT-1d3fbf"></a>
   <img alt="python: 3.11+" src="https://img.shields.io/badge/python-3.11%2B-1d3fbf?logo=python&logoColor=white">
-  <a href="docs/30-day-plan.md"><img alt="days built: 16 of 30" src="https://img.shields.io/badge/days%20built-16%20of%2030-e03a2f"></a>
+  <a href="docs/30-day-plan.md"><img alt="days built: 17 of 30" src="https://img.shields.io/badge/days%20built-17%20of%2030-e03a2f"></a>
   <a href="https://boss477.github.io/NexusRAG/"><img alt="website: boss477.github.io" src="https://img.shields.io/badge/website-boss477.github.io-1d3fbf"></a>
 </p>
 
@@ -34,8 +34,9 @@ Each day adds one tested vertical slice.
 | **Orchestration** | A typed LangGraph state, bounded retries and a trace entry for every node | Day 13 |
 | **Routing** | A rule-based router for document, SQL, web, multimodal and memory queries | Day 14 |
 | **Decisions** | Optional Laya and Vega adapters for typed decisions, with abstention, a fallback to the rules and a comparison harness | Days 15 and 16 |
+| **Corrective grading** | Grades each chunk relevant, ambiguous or irrelevant with Laya or Vega, an LLM fallback and a lexical baseline | Day 17 |
 
-Next: corrective grading, sentence-level correction, generation and grounding. The full
+Next: sentence-level correction, query rewriting, generation and grounding. The full
 plan is in [docs/30-day-plan.md](docs/30-day-plan.md).
 
 ## Planned architecture
@@ -49,7 +50,7 @@ Query -> Router -> Hybrid Retrieval -> Correction -> Generation
 
 ## 30-day roadmap
 
-The detailed plan is in [docs/30-day-plan.md](docs/30-day-plan.md). Days 1 to 16 are complete and published.
+The detailed plan is in [docs/30-day-plan.md](docs/30-day-plan.md). Days 1 to 17 are complete and published.
 From Day 22 the plan also adds query decomposition and HyDE, parent-child and contextual chunks,
 a semantic answer cache, per-user access control, a RAGAS quality gate in CI, prompt-injection
 defence, visual page search, an MCP server, knowledge-graph retrieval and a design write-up.
@@ -73,7 +74,7 @@ Open http://localhost:8000/docs. Semantic search needs a running Qdrant, which
 
 ## Current status
 
-Days 1 to 16 are complete: ingestion, embeddings, semantic and keyword retrieval, RRF fusion, reranking, the LangGraph state, the router and the optional Laya and Vega decision adapters. Day 16 is documented in [docs/day-16-vega.md](docs/day-16-vega.md).
+Days 1 to 17 are complete: ingestion, embeddings, semantic and keyword retrieval, RRF fusion, reranking, the LangGraph state, the router and the optional Laya and Vega decision adapters and corrective grading. Day 17 is documented in [docs/day-17-grading.md](docs/day-17-grading.md).
 
 Decisions are recorded in [docs/](docs/).
 

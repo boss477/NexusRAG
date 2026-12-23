@@ -31,6 +31,9 @@ class Settings(BaseSettings):
     vega_model: str = "default"
     vega_long_context_chars: int = Field(default=20_000, ge=1)
     switch_max_fast_chars: int = Field(default=2_000, ge=1)
+    grader: str = Field(default="lexical", pattern="^(lexical|decision)$")
+    grade_relevant_threshold: float = Field(default=0.7, ge=0, le=1)
+    grade_irrelevant_threshold: float = Field(default=0.3, ge=0, le=1)
 
     @field_validator("api_prefix")
     @classmethod

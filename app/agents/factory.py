@@ -2,7 +2,17 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
+
 from app.agents.decisions import AbstentionPolicy, DecisionProvider
+from app.agents.grading import (
+    CorrectiveGrader,
+    DecisionGrader,
+    GradeThresholds,
+    LexicalGrader,
+    LLMGrader,
+    PassageGrader,
+)
 from app.agents.laya import DecisionRouter, HttpLayaTransport, LayaDecisionProvider
 from app.agents.router import QueryRouter, RuleBasedRouter
 from app.agents.vega import SwitchingDecisionProvider, VegaDecisionProvider
@@ -51,3 +61,22 @@ def build_router(settings: Settings) -> QueryRouter:
     """Return the rule router, or a model router with the rules as its fallback."""
     provider = build_decision_provider(settings)
     return RuleBasedRouter() if provider is None else DecisionRouter(provider)
+
+
+def build_grader(
+    settings: Settings, *, llm: Callable[[str], str] | None = None
+) -> CorrectiveGrader:
+    """Decision provider first (when configured), then an LLM if given, then the lexical baseline."""
+    graders: list[PassageGrader] = []
+    if settings.grader == "decision":
+        provider = build_decision_provider(settings)
+        if provider is None:
+            raise ValueError("GRADER=decision needs DECISION_PROVIDER set to laya, vega or laya+vega")
+        graders.append(DecisionGrader(provider))
+    if llm is not None:
+        graders.append(LLMGrader(llm))
+    graders.append(LexicalGrader())
+    thresholds = GradeThresholds(
+        relevant=settings.grade_relevant_threshold, irrelevant=settings.grade_irrelevant_threshold
+    )
+    return CorrectiveGrader(graders, thresholds)
