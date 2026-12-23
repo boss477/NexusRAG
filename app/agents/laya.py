@@ -2,7 +2,7 @@
 
 Laya (convaiinnovations/laya on Hugging Face) is a small open decision model that answers
 typed questions with probabilities instead of generating text. NexusRAG talks to a local
-``laya-serve`` process over HTTP. The adapter is off by default and every test injects a fake
+``laya-serve`` process over HTTP using the Jev ``/v1/systemone`` protocol. The adapter is off by default and every test injects a fake
 transport, so nothing here downloads weights or calls a network service.
 """
 
@@ -23,6 +23,7 @@ from app.agents.decisions import (
     QuestionKind,
     to_answer,
 )
+from app.agents.jev import answer_probabilities, answers_by_id, to_jev_questions
 from app.agents.router import QueryRouter, Route, RouteDecision, RuleBasedRouter
 
 
@@ -36,9 +37,8 @@ class LayaTransport(Protocol):
 class HttpLayaTransport:
     """POST typed questions to a ``laya-serve`` endpoint (``/v1/systemone``).
 
-    The request and response field names below are NexusRAG's mapping of that endpoint.
-    Check them against the laya-serve version you deploy and override ``build_payload`` or
-    ``parse_response`` if they differ.
+    Speaks the Jev wire protocol that laya-serve implements: questions are an object keyed by
+    id, and answers come back keyed by the same ids (see :mod:`app.agents.jev`).
     """
 
     path = "/v1/systemone"
@@ -61,22 +61,13 @@ class HttpLayaTransport:
         self._open = opener
 
     def build_payload(self, state: str, questions: Sequence[DecisionQuestion]) -> dict[str, Any]:
-        return {
-            "state": state,
-            "questions": [
-                {"id": q.id, "type": q.kind.value, "question": q.prompt, "options": list(q.options)}
-                for q in questions
-            ],
-        }
+        return {"state": state, "questions": to_jev_questions(questions)}
 
-    def parse_response(self, body: Mapping[str, Any]) -> dict[str, dict[str, float]]:
-        try:
-            return {
-                str(answer["id"]): {str(k): float(v) for k, v in answer["probabilities"].items()}
-                for answer in body["answers"]
-            }
-        except (KeyError, TypeError, ValueError, AttributeError) as exc:
-            raise DecisionProviderError("Laya response is missing answers or probabilities") from exc
+    def parse_response(
+        self, body: Mapping[str, Any], questions: Sequence[DecisionQuestion]
+    ) -> dict[str, dict[str, float]]:
+        answers = answers_by_id(body)
+        return {q.id: answer_probabilities(q, answers[q.id]) for q in questions if q.id in answers}
 
     def predict(
         self, state: str, questions: Sequence[DecisionQuestion]
@@ -95,7 +86,7 @@ class HttpLayaTransport:
                 body = json.loads(response.read().decode())
         except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
             raise DecisionProviderError(f"Laya request failed: {exc}") from exc
-        return self.parse_response(body)
+        return self.parse_response(body, questions)
 
 
 class LayaDecisionProvider:

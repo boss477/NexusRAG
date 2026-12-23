@@ -122,7 +122,7 @@ class FakeResponse(io.BytesIO):
         return False
 
 
-def test_http_transport_posts_typed_questions_with_bearer_token() -> None:
+def test_http_transport_speaks_jev_protocol_with_bearer_token() -> None:
     seen = {}
 
     def opener(request, timeout):
@@ -130,18 +130,33 @@ def test_http_transport_posts_typed_questions_with_bearer_token() -> None:
         seen["auth"] = request.get_header("Authorization")
         seen["body"] = json.loads(request.data)
         return FakeResponse(
-            json.dumps({"answers": [{"id": "route", "probabilities": ROUTE_PROBS}]}).encode()
+            json.dumps(
+                {
+                    "model": "laya",
+                    "answers": {
+                        "route": {"type": "choice", "choice": "sql", "confidence": 0.85,
+                                  "probabilities": ROUTE_PROBS},
+                        "ok": {"type": "noul", "noul": 0.8},
+                    },
+                    "usage": {"input_tokens": 12, "output_tokens": 0},
+                }
+            ).encode()
         )
 
     transport = HttpLayaTransport(
         "http://laya:8080/", api_key="secret", timeout_seconds=1.5, opener=opener
     )
-    q = DecisionQuestion("route", QuestionKind.CHOICE, "route?", ("document", "sql"))
-    assert transport.predict("query", [q]) == {"route": ROUTE_PROBS}
+    route = DecisionQuestion("route", QuestionKind.CHOICE, "route?", tuple(ROUTE_PROBS))
+    ok = DecisionQuestion("ok", QuestionKind.NOUL, "is it fine?")
+    assert transport.predict("query", [route, ok]) == {"route": ROUTE_PROBS, "ok": {"p": 0.8}}
     assert seen["url"] == "http://laya:8080/v1/systemone" and seen["timeout"] == 1.5
     assert seen["auth"] == "Bearer secret"
-    assert seen["body"]["questions"][0] == {
-        "id": "route", "type": "choice", "question": "route?", "options": ["document", "sql"],
+    assert seen["body"] == {
+        "state": "query",
+        "questions": {
+            "route": {"type": "choice", "instructions": "route?", "criteria": list(ROUTE_PROBS)},
+            "ok": {"type": "noul", "instructions": "is it fine?"},
+        },
     }
 
 

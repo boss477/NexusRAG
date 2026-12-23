@@ -29,3 +29,4 @@ One entry per daily slice. The plan for the remaining days is in
 - Day 13: LangGraph state ([notes](docs/day-13-langgraph-state.md))
 - Day 14: Router agent ([notes](docs/day-14-router.md))
 - Day 15: Laya decision adapter ([notes](docs/day-15-laya.md))
+- Day 16: Vega decision adapter ([notes](docs/day-16-vega.md))

@@ -21,13 +21,16 @@ class Settings(BaseSettings):
     gemini_embedding_model: str = "gemini-embedding-2"
     embedding_dimension: int = 1536
     tavily_api_key: str | None = None
-    decision_provider: str = Field(default="rules", pattern="^(rules|laya)$")
+    decision_provider: str = Field(default="rules", pattern="^(rules|laya|vega|laya\\+vega)$")
     decision_min_confidence: float = Field(default=0.6, ge=0, le=1)
     decision_min_margin: float = Field(default=0.1, ge=0, le=1)
     laya_base_url: str | None = None
     laya_api_key: str | None = None
     laya_timeout_seconds: float = Field(default=2.0, gt=0)
     laya_temperature: float = Field(default=1.0, gt=0)
+    vega_model: str = "default"
+    vega_long_context_chars: int = Field(default=20_000, ge=1)
+    switch_max_fast_chars: int = Field(default=2_000, ge=1)
 
     @field_validator("api_prefix")
     @classmethod

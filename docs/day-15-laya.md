@@ -17,9 +17,8 @@ typed questions with probabilities instead of generating text. NexusRAG talks to
 - `LayaDecisionProvider` validates every answer: each question must be answered, and an answer
   that names an option that was not offered is an error, not a guess.
 - `HttpLayaTransport` posts to `{LAYA_BASE_URL}/v1/systemone` with an optional bearer token,
-  a timeout, and stdlib HTTP only. The request and response field names are NexusRAG's mapping
-  of that endpoint; check them against the laya-serve version you deploy and override
-  `build_payload` or `parse_response` if they differ.
+  a timeout, and stdlib HTTP only. (Day 16 replaced this day's guessed field names with the
+  real Jev protocol that laya-serve speaks.)
 - `DecisionRouter` asks Laya for the route and falls back to the Day 14 rule router when Laya
   abstains or fails, and the decision's reason says which happened.
 - `build_router(settings)` returns the rule router unless `DECISION_PROVIDER=laya`, which needs
