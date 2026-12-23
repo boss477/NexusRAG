@@ -31,3 +31,4 @@ One entry per daily slice. The plan for the remaining days is in
 - Day 15: Laya decision adapter ([notes](docs/day-15-laya.md))
 - Day 16: Vega decision adapter ([notes](docs/day-16-vega.md))
 - Day 17: Corrective grading ([notes](docs/day-17-grading.md))
+- Day 18: Sentence-level correction ([notes](docs/day-18-sentence-correction.md))

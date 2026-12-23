@@ -13,7 +13,7 @@ import re
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from enum import StrEnum
-from typing import Any, Protocol
+from typing import TYPE_CHECKING, Any, Protocol
 
 from app.agents.decisions import (
     DecisionProvider,
@@ -22,6 +22,9 @@ from app.agents.decisions import (
     QuestionKind,
 )
 from app.retrieval.semantic import SearchHit
+
+if TYPE_CHECKING:
+    from app.agents.correction import SentenceCorrector
 
 
 class Grade(StrEnum):
@@ -177,14 +180,23 @@ class CorrectiveGrader:
         return [self.grade_one(query, hit) for hit in hits]
 
 
-def make_grade_node(grader: CorrectiveGrader):
-    """Graph node: split hits into relevant and ambiguous, and drop irrelevant ones."""
+def make_grade_node(grader: CorrectiveGrader, corrector: SentenceCorrector | None = None):
+    """Graph node: keep relevant chunks, drop irrelevant ones, and refine ambiguous ones.
+
+    With a corrector, an ambiguous chunk is cut down to its supported sentences and joins the
+    relevant evidence, kept whole when sentence grading cannot help, or dropped when no
+    sentence supports the query.
+    """
 
     def grade_node(state: dict[str, Any]) -> dict[str, Any]:
-        graded = grader.grade(state["active_query"], state.get("hits", []))
-        return {
-            "relevant": [g.hit for g in graded if g.grade is Grade.RELEVANT],
-            "ambiguous": [g.hit for g in graded if g.grade is Grade.AMBIGUOUS],
-        }
+        query = state["active_query"]
+        graded = grader.grade(query, state.get("hits", []))
+        relevant = [g.hit for g in graded if g.grade is Grade.RELEVANT]
+        ambiguous = [g.hit for g in graded if g.grade is Grade.AMBIGUOUS]
+        if corrector is not None:
+            results = corrector.correct_many(query, ambiguous)
+            relevant += [r.hit for r in results if r.hit is not None]
+            ambiguous = []
+        return {"relevant": relevant, "ambiguous": ambiguous}
 
     return grade_node

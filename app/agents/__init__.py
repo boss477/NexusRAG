@@ -1,5 +1,6 @@
 """Agents that make decisions inside the graph."""
 
+from app.agents.correction import CorrectionResult, SentenceCorrector, split_sentences
 from app.agents.decisions import (
     AbstentionPolicy,
     DecisionAnswer,
@@ -25,6 +26,7 @@ from app.agents.vega import SwitchingDecisionProvider, VegaDecisionProvider
 
 __all__ = [
     "AbstentionPolicy",
+    "CorrectionResult",
     "CorrectiveGrader",
     "DecisionAnswer",
     "DecisionGrader",
@@ -44,6 +46,7 @@ __all__ = [
     "Route",
     "RouteDecision",
     "RuleBasedRouter",
+    "SentenceCorrector",
     "SwitchingDecisionProvider",
     "VegaDecisionProvider",
     "build_decision_provider",
@@ -51,4 +54,5 @@ __all__ = [
     "build_router",
     "make_grade_node",
     "make_route_node",
+    "split_sentences",
 ]
