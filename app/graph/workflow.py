@@ -28,17 +28,23 @@ class GraphNodes:
     grade: NodeFn
     rewrite: NodeFn
     generate: NodeFn
+    web_search: NodeFn | None = None  # optional fallback once the retry budget is spent
 
 
-def _after_grade(state: RAGState) -> str:
-    if state.get("relevant"):
-        target = Node.GENERATE
-    elif can_retry(state):
-        target = Node.REWRITE
-    else:
-        target = Node.FINISH
-    check_transition(Node.GRADE, target)
-    return target.value
+def _after_grade(has_web: bool) -> Callable[[RAGState], str]:
+    def decide(state: RAGState) -> str:
+        if state.get("relevant"):
+            target = Node.GENERATE
+        elif can_retry(state):
+            target = Node.REWRITE
+        elif has_web and not state.get("web_searched"):
+            target = Node.WEB_SEARCH
+        else:
+            target = Node.FINISH
+        check_transition(Node.GRADE, target)
+        return target.value
+
+    return decide
 
 
 def _rewrite(fn: NodeFn) -> NodeFn:
@@ -69,20 +75,27 @@ def build_graph(nodes: GraphNodes, *, recursion_limit: int = 50) -> Callable[[RA
         Node.GENERATE: nodes.generate,
         Node.FINISH: _finish,
     }
+    if nodes.web_search is not None:
+        steps[Node.WEB_SEARCH] = nodes.web_search
     graph = StateGraph(RAGState)
     for node, fn in steps.items():
         graph.add_node(node.value, traced(node, fn))
 
     graph.add_edge(START, START_NODE.value)
     for source, targets in TRANSITIONS.items():
+        if source not in steps:
+            continue
+        active = [target for target in targets if target in steps]
         if source is Node.GRADE:
             graph.add_conditional_edges(
-                source.value, _after_grade, {target.value: target.value for target in targets}
+                source.value,
+                _after_grade(Node.WEB_SEARCH in steps),
+                {target.value: target.value for target in active},
             )
         elif source is Node.FINISH:
             graph.add_edge(source.value, END)
         else:
-            (target,) = targets
+            (target,) = active
             graph.add_edge(source.value, target.value)
     compiled = graph.compile()
 

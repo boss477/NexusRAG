@@ -16,6 +16,7 @@ class Node(StrEnum):
     GRADE = "grade"
     REWRITE = "rewrite"
     GENERATE = "generate"
+    WEB_SEARCH = "web_search"
     FINISH = "finish"
 
 
@@ -28,13 +29,15 @@ class Status(StrEnum):
 START_NODE = Node.ROUTE
 
 # Every edge the graph may take. The workflow is built from this table, and tests check
-# that the compiled graph adds no edge outside it.
+# that the compiled graph adds no edge outside it. The web-search edges exist only when a web
+# fallback is configured.
 TRANSITIONS: dict[Node, frozenset[Node]] = {
     Node.ROUTE: frozenset({Node.RETRIEVE}),
     Node.RETRIEVE: frozenset({Node.GRADE}),
-    Node.GRADE: frozenset({Node.GENERATE, Node.REWRITE, Node.FINISH}),
+    Node.GRADE: frozenset({Node.GENERATE, Node.REWRITE, Node.WEB_SEARCH, Node.FINISH}),
     Node.REWRITE: frozenset({Node.RETRIEVE}),
     Node.GENERATE: frozenset({Node.FINISH}),
+    Node.WEB_SEARCH: frozenset({Node.GRADE}),
     Node.FINISH: frozenset(),
 }
 
@@ -74,6 +77,7 @@ class RAGState(TypedDict, total=False):
     answer: str | None
     retries: int
     max_retries: int
+    web_searched: bool
     status: Status
     trace: Annotated[list[NodeTrace], operator.add]
 
@@ -98,6 +102,7 @@ def initial_state(query: str, *, max_retries: int = 2) -> RAGState:
         answer=None,
         retries=0,
         max_retries=max_retries,
+        web_searched=False,
         status=Status.RUNNING,
         trace=[],
     )

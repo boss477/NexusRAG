@@ -14,9 +14,11 @@ from app.agents.grading import (
     PassageGrader,
 )
 from app.agents.laya import DecisionRouter, HttpLayaTransport, LayaDecisionProvider
+from app.agents.rewrite import LLMRewriter, QueryRewriter, RuleBasedRewriter
 from app.agents.router import QueryRouter, RuleBasedRouter
 from app.agents.vega import SwitchingDecisionProvider, VegaDecisionProvider
 from app.config import Settings
+from app.retrieval.web import TavilyClient
 
 
 def build_laya(settings: Settings) -> LayaDecisionProvider:
@@ -80,3 +82,20 @@ def build_grader(
         relevant=settings.grade_relevant_threshold, irrelevant=settings.grade_irrelevant_threshold
     )
     return CorrectiveGrader(graders, thresholds)
+
+
+def build_rewriter(settings: Settings, *, llm: Callable[[str], str] | None = None) -> QueryRewriter:
+    return RuleBasedRewriter() if llm is None else LLMRewriter(llm)
+
+
+def build_web_client(settings: Settings) -> TavilyClient | None:
+    """Return a Tavily client when the web fallback is on, or None when it is off."""
+    if not settings.web_fallback:
+        return None
+    if not settings.tavily_api_key:
+        raise ValueError("TAVILY_API_KEY is required when WEB_FALLBACK=true")
+    return TavilyClient(
+        settings.tavily_api_key,
+        search_depth=settings.tavily_search_depth,
+        timeout_seconds=settings.tavily_timeout_seconds,
+    )

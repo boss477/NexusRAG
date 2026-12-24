@@ -32,6 +32,11 @@ class Settings(BaseSettings):
     vega_long_context_chars: int = Field(default=20_000, ge=1)
     switch_max_fast_chars: int = Field(default=2_000, ge=1)
     grader: str = Field(default="lexical", pattern="^(lexical|decision)$")
+    graph_max_retries: int = Field(default=2, ge=0, le=5)
+    web_fallback: bool = False
+    tavily_max_results: int = Field(default=5, ge=1, le=20)
+    tavily_search_depth: str = Field(default="basic", pattern="^(basic|advanced|fast|ultra-fast)$")
+    tavily_timeout_seconds: float = Field(default=10.0, gt=0)
     grade_relevant_threshold: float = Field(default=0.7, ge=0, le=1)
     grade_irrelevant_threshold: float = Field(default=0.3, ge=0, le=1)
 
