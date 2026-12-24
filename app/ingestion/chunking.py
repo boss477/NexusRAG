@@ -12,16 +12,10 @@ def chunk_text(text: str, *, max_chars: int = 1200, overlap: int = 120) -> list[
     chunks: list[str] = []
     current = ""
     for unit in units:
-        if not current:
-            current = unit
-            continue
-        candidate = f"{current} {unit}"
-        if len(candidate) <= max_chars:
-            current = candidate
-            continue
-        chunks.append(current.strip())
-        prefix = current[-overlap:].strip() if overlap else ""
-        current = f"{prefix} {unit}".strip()
+        if current and len(current) + 1 + len(unit) > max_chars:
+            chunks.append(current)
+            current = current[-overlap:].strip() if overlap else ""
+        current = f"{current} {unit}" if current else unit
         if len(current) > max_chars:
             chunks.extend(_hard_split(current, max_chars))
             current = ""

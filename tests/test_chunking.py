@@ -20,3 +20,7 @@ def test_chunking_validates_overlap() -> None:
     with pytest.raises(ValueError):
         chunk_text("text", max_chars=10, overlap=10)
 
+
+def test_chunking_splits_a_single_oversized_unit() -> None:
+    chunks = chunk_text("abcdefghijk", max_chars=4, overlap=0)
+    assert chunks == ["abcd", "efgh", "ijk"]
