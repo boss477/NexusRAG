@@ -17,6 +17,7 @@ class Node(StrEnum):
     REWRITE = "rewrite"
     GENERATE = "generate"
     WEB_SEARCH = "web_search"
+    REFLECT = "reflect"
     FINISH = "finish"
 
 
@@ -29,14 +30,15 @@ class Status(StrEnum):
 START_NODE = Node.ROUTE
 
 # Every edge the graph may take. The workflow is built from this table, and tests check
-# that the compiled graph adds no edge outside it. The web-search edges exist only when a web
-# fallback is configured.
+# that the compiled graph adds no edge outside it. The web-search and reflect edges exist only
+# when those optional nodes are configured; without reflection, generate goes straight to finish.
 TRANSITIONS: dict[Node, frozenset[Node]] = {
     Node.ROUTE: frozenset({Node.RETRIEVE}),
     Node.RETRIEVE: frozenset({Node.GRADE}),
     Node.GRADE: frozenset({Node.GENERATE, Node.REWRITE, Node.WEB_SEARCH, Node.FINISH}),
     Node.REWRITE: frozenset({Node.RETRIEVE}),
-    Node.GENERATE: frozenset({Node.FINISH}),
+    Node.GENERATE: frozenset({Node.REFLECT, Node.FINISH}),
+    Node.REFLECT: frozenset({Node.REWRITE, Node.FINISH}),
     Node.WEB_SEARCH: frozenset({Node.GRADE}),
     Node.FINISH: frozenset(),
 }
@@ -76,6 +78,8 @@ class RAGState(TypedDict, total=False):
     ambiguous: list[SearchHit]
     answer: str | None
     citations: list[Any]
+    verdict: str | None
+    confidence: float | None
     retries: int
     max_retries: int
     web_searched: bool
@@ -102,6 +106,8 @@ def initial_state(query: str, *, max_retries: int = 2) -> RAGState:
         ambiguous=[],
         answer=None,
         citations=[],
+        verdict=None,
+        confidence=None,
         retries=0,
         max_retries=max_retries,
         web_searched=False,

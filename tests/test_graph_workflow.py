@@ -62,8 +62,8 @@ def _internal_edges(run) -> set[tuple[str, str]]:
 
 def test_compiled_edges_stay_inside_transition_table() -> None:
     allowed = {(s.value, t.value) for s, targets in TRANSITIONS.items() for t in targets}
-    web_edges = {(s, t) for s, t in allowed if Node.WEB_SEARCH.value in (s, t)}
-    assert _internal_edges(build_graph(_nodes(relevant_on_attempt=0))) == allowed - web_edges
-    with_web = _nodes(relevant_on_attempt=0)
-    with_web = GraphNodes(**{**with_web.__dict__, "web_search": lambda s: {"web_searched": True}})
-    assert _internal_edges(build_graph(with_web)) == allowed
+    optional = {(s, t) for s, t in allowed if {"web_search", "reflect"} & {s, t}}
+    assert _internal_edges(build_graph(_nodes(relevant_on_attempt=0))) == allowed - optional
+    base = _nodes(relevant_on_attempt=0).__dict__
+    full = GraphNodes(**{**base, "web_search": lambda s: {}, "reflect": lambda s: {"verdict": "accept"}})
+    assert _internal_edges(build_graph(full)) == allowed - {("generate", "finish")}

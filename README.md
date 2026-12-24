@@ -12,7 +12,7 @@ Each day adds one tested vertical slice.
   <a href="https://github.com/boss477/NexusRAG/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/boss477/NexusRAG/actions/workflows/tests.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="license: MIT" src="https://img.shields.io/badge/license-MIT-1d3fbf"></a>
   <img alt="python: 3.11+" src="https://img.shields.io/badge/python-3.11%2B-1d3fbf?logo=python&logoColor=white">
-  <a href="docs/30-day-plan.md"><img alt="days built: 20 of 30" src="https://img.shields.io/badge/days%20built-20%20of%2030-e03a2f"></a>
+  <a href="docs/30-day-plan.md"><img alt="days built: 21 of 30" src="https://img.shields.io/badge/days%20built-21%20of%2030-e03a2f"></a>
   <a href="https://boss477.github.io/NexusRAG/"><img alt="website: boss477.github.io" src="https://img.shields.io/badge/website-boss477.github.io-1d3fbf"></a>
 </p>
 
@@ -38,8 +38,9 @@ Each day adds one tested vertical slice.
 | **Sentence correction** | Cuts ambiguous chunks down to their supported sentences, keeping citations, with a full-chunk fallback | Day 18 |
 | **Rewrite and retry** | Rewrites failed queries within a retry budget, then falls back to Tavily web search | Day 19 |
 | **Generation** | Answers only from verified passages, with citations built from chunk metadata, never from the model | Day 20 |
+| **Reflection** | Checks every sentence against its citations, re-retrieves on contradictions and abstains when support stays low | Day 21 |
 
-Next: the reflection loop, then multimodal documents and memory. The full
+Next: OCR and visual documents, audio and video, tabular retrieval, and memory. The full
 plan is in [docs/30-day-plan.md](docs/30-day-plan.md).
 
 ## Planned architecture
@@ -53,7 +54,7 @@ Query -> Router -> Hybrid Retrieval -> Correction -> Generation
 
 ## 30-day roadmap
 
-The detailed plan is in [docs/30-day-plan.md](docs/30-day-plan.md). Days 1 to 20 are complete and published.
+The detailed plan is in [docs/30-day-plan.md](docs/30-day-plan.md). Days 1 to 21 are complete and published.
 From Day 22 the plan also adds query decomposition and HyDE, parent-child and contextual chunks,
 a semantic answer cache, per-user access control, a RAGAS quality gate in CI, prompt-injection
 defence, visual page search, an MCP server, knowledge-graph retrieval and a design write-up.
@@ -77,7 +78,7 @@ Open http://localhost:8000/docs. Semantic search needs a running Qdrant, which
 
 ## Current status
 
-Days 1 to 20 are complete: ingestion, embeddings, semantic and keyword retrieval, RRF fusion, reranking, the LangGraph state, the router and the optional Laya and Vega decision adapters corrective grading, sentence-level correction, query rewriting with a web fallback, and grounded generation. Day 20 is documented in [docs/day-20-generation-grounding.md](docs/day-20-generation-grounding.md).
+Days 1 to 21 are complete: ingestion, embeddings, semantic and keyword retrieval, RRF fusion, reranking, the LangGraph state, the router and the optional Laya and Vega decision adapters corrective grading, sentence-level correction, query rewriting with a web fallback, grounded generation and reflection. Day 21 is documented in [docs/day-21-reflection.md](docs/day-21-reflection.md).
 
 Decisions are recorded in [docs/](docs/).
 

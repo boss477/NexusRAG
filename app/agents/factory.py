@@ -15,6 +15,7 @@ from app.agents.grading import (
     PassageGrader,
 )
 from app.agents.laya import DecisionRouter, HttpLayaTransport, LayaDecisionProvider
+from app.agents.reflection import DecisionSupport, LexicalSupport, Reflector
 from app.agents.rewrite import LLMRewriter, QueryRewriter, RuleBasedRewriter
 from app.agents.router import QueryRouter, RuleBasedRouter
 from app.agents.vega import SwitchingDecisionProvider, VegaDecisionProvider
@@ -109,3 +110,17 @@ def build_generator(
     if llm is None:
         return ExtractiveGenerator()
     return LLMGenerator(llm, max_context_chars=settings.generation_max_context_chars)
+
+
+def build_reflector(settings: Settings) -> Reflector | None:
+    """None when reflection is off; otherwise lexical checks or the decision provider's."""
+    if not settings.reflection_enabled:
+        return None
+    if settings.reflection_checker == "decision":
+        provider = build_decision_provider(settings)
+        if provider is None:
+            raise ValueError("REFLECTION_CHECKER=decision needs a DECISION_PROVIDER")
+        checker = DecisionSupport(provider)
+    else:
+        checker = LexicalSupport()
+    return Reflector(checker, min_confidence=settings.reflection_min_confidence)

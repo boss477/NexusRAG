@@ -29,6 +29,7 @@ class GraphNodes:
     rewrite: NodeFn
     generate: NodeFn
     web_search: NodeFn | None = None  # optional fallback once the retry budget is spent
+    reflect: NodeFn | None = None  # optional groundedness check after generation
 
 
 def _after_grade(has_web: bool) -> Callable[[RAGState], str]:
@@ -45,6 +46,12 @@ def _after_grade(has_web: bool) -> Callable[[RAGState], str]:
         return target.value
 
     return decide
+
+
+def _after_reflect(state: RAGState) -> str:
+    target = Node.REWRITE if state.get("verdict") == "retry" and can_retry(state) else Node.FINISH
+    check_transition(Node.REFLECT, target)
+    return target.value
 
 
 def _rewrite(fn: NodeFn) -> NodeFn:
@@ -77,6 +84,8 @@ def build_graph(nodes: GraphNodes, *, recursion_limit: int = 50) -> Callable[[RA
     }
     if nodes.web_search is not None:
         steps[Node.WEB_SEARCH] = nodes.web_search
+    if nodes.reflect is not None:
+        steps[Node.REFLECT] = nodes.reflect
     graph = StateGraph(RAGState)
     for node, fn in steps.items():
         graph.add_node(node.value, traced(node, fn))
@@ -92,6 +101,13 @@ def build_graph(nodes: GraphNodes, *, recursion_limit: int = 50) -> Callable[[RA
                 _after_grade(Node.WEB_SEARCH in steps),
                 {target.value: target.value for target in active},
             )
+        elif source is Node.REFLECT:
+            graph.add_conditional_edges(
+                source.value, _after_reflect, {target.value: target.value for target in active}
+            )
+        elif source is Node.GENERATE:
+            target = Node.REFLECT if Node.REFLECT in steps else Node.FINISH
+            graph.add_edge(source.value, target.value)
         elif source is Node.FINISH:
             graph.add_edge(source.value, END)
         else:
