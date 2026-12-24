@@ -33,3 +33,4 @@ One entry per daily slice. The plan for the remaining days is in
 - Day 17: Corrective grading ([notes](docs/day-17-grading.md))
 - Day 18: Sentence-level correction ([notes](docs/day-18-sentence-correction.md))
 - Day 19: Query rewriting and retry ([notes](docs/day-19-rewrite-retry.md))
+- Day 20: Generation and grounding ([notes](docs/day-20-generation-grounding.md))

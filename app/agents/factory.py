@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable
 
 from app.agents.decisions import AbstentionPolicy, DecisionProvider
+from app.agents.generation import AnswerGenerator, ExtractiveGenerator, LLMGenerator
 from app.agents.grading import (
     CorrectiveGrader,
     DecisionGrader,
@@ -99,3 +100,12 @@ def build_web_client(settings: Settings) -> TavilyClient | None:
         search_depth=settings.tavily_search_depth,
         timeout_seconds=settings.tavily_timeout_seconds,
     )
+
+
+def build_generator(
+    settings: Settings, *, llm: Callable[[str], str] | None = None
+) -> AnswerGenerator:
+    """An LLM generator when a completion function is given, else the extractive baseline."""
+    if llm is None:
+        return ExtractiveGenerator()
+    return LLMGenerator(llm, max_context_chars=settings.generation_max_context_chars)

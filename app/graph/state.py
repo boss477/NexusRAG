@@ -75,6 +75,7 @@ class RAGState(TypedDict, total=False):
     relevant: list[SearchHit]
     ambiguous: list[SearchHit]
     answer: str | None
+    citations: list[Any]
     retries: int
     max_retries: int
     web_searched: bool
@@ -100,6 +101,7 @@ def initial_state(query: str, *, max_retries: int = 2) -> RAGState:
         relevant=[],
         ambiguous=[],
         answer=None,
+        citations=[],
         retries=0,
         max_retries=max_retries,
         web_searched=False,
