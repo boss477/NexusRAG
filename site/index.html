@@ -38,7 +38,7 @@
           <a class="link" href="#days">See the thirty days</a>
         </div>
       </div>
-      <figure class="hero__figure"><b class="num">22</b><figcaption>of 30 days built and tested</figcaption></figure>
+      <figure class="hero__figure"><b class="num">23</b><figcaption>of 30 days built and tested</figcaption></figure>
     </section>
   </div>
 </div>
@@ -64,8 +64,8 @@
     <h2>Pick a day, see its slice</h2>
     <ol class="days__index" aria-label="The thirty days"></ol>
     <div class="days__chosen" aria-live="polite">
-      <b class="num" data-day-num aria-hidden="true">22</b>
-      <h3 data-day-title>Day 22, OCR and visual documents</h3>
+      <b class="num" data-day-num aria-hidden="true">23</b>
+      <h3 data-day-title>Day 23, audio and video</h3>
       <p data-day-meta>Multimodal and memory. Built and tested.</p>
     </div>
   </div>
@@ -84,8 +84,8 @@
   <div class="container cols">
     <h2>Before you clone it</h2>
     <dl>
-      <div class="cols"><dt>What runs today?</dt><dd>Document loaders, chunking, embeddings, semantic and keyword retrieval, fusion, reranking, the LangGraph loop, the router, the optional Laya and Vega adapters, corrective grading down to single sentences, query rewriting with a web fallback, cited answers, a reflection check, and OCR for scanned pages.</dd></div>
-      <div class="cols"><dt>What is not built yet?</dt><dd>Audio and video, tables, memory and evaluation.</dd></div>
+      <div class="cols"><dt>What runs today?</dt><dd>Document loaders, chunking, embeddings, semantic and keyword retrieval, fusion, reranking, the LangGraph loop, the router, the optional Laya and Vega adapters, corrective grading down to single sentences, query rewriting with a web fallback, cited answers, a reflection check, OCR for scanned pages, audio and video, access control and an answer cache.</dd></div>
+      <div class="cols"><dt>What is not built yet?</dt><dd>Tables, memory and evaluation.</dd></div>
       <div class="cols"><dt>What does it need?</dt><dd>Python 3.11 or later. Docker Compose starts Qdrant and Redis.</dd></div>
     </dl>
   </div>
@@ -118,7 +118,7 @@ uvicorn app.main:app --reload</code></pre>
     <ul>
       <li><a class="link" href="https://github.com/boss477/NexusRAG">Repository</a></li>
       <li><a class="link" href="https://github.com/boss477/NexusRAG/blob/main/docs/30-day-plan.md">The 30-day plan</a></li>
-      <li><a class="link" href="https://github.com/boss477/NexusRAG/blob/main/docs/day-22-ocr-query-chunks.md">Day 22 notes</a></li>
+      <li><a class="link" href="https://github.com/boss477/NexusRAG/blob/main/docs/day-23-media-cache-access.md">Day 23 notes</a></li>
     </ul>
     <small>Built in public by boss477.</small>
   </div>
@@ -128,7 +128,7 @@ uvicorn app.main:app --reload</code></pre>
 (() => {
   const phases = [[6, 'Foundation'], [12, 'Core RAG foundation'], [21, 'Agentic and corrective RAG'], [27, 'Multimodal and memory'], [30, 'Evaluation and production']];
   const titles = ['repository foundation', 'foundation hardening', 'canonical document contracts', 'document loaders', 'sentence-aware chunking', 'embedding provider interface', 'Gemini Embedding 2', 'EmbeddingGemma 2 and local multimodal embeddings', 'Qdrant indexing', 'keyword retrieval', 'hybrid retrieval', 'cross-encoder reranking', 'LangGraph state', 'Router Agent', 'Laya decision adapter', 'Vega decision adapter', 'corrective grading', 'sentence-level correction', 'query rewriting and retry', 'generation and grounding', 'reflection loop', 'OCR and visual documents', 'audio and video', 'SQL and tabular retrieval', 'memory storage and recall', 'duplicate detection', 'sleep-phase consolidation', 'RAGAS and LangSmith', 'reliability and operations', 'release'];
-  const built = 22;
+  const built = 23;
   const list = document.querySelector('.days__index');
   const num = document.querySelector('[data-day-num]'), title = document.querySelector('[data-day-title]'), meta = document.querySelector('[data-day-meta]');
   const pick = (n) => {

@@ -35,6 +35,11 @@ class Settings(BaseSettings):
     graph_max_retries: int = Field(default=2, ge=0, le=5)
     generation_max_context_chars: int = Field(default=8_000, ge=500)
     reflection_enabled: bool = True
+    access_default: str = Field(default="allow", pattern="^(allow|deny)$")
+    answer_cache_enabled: bool = False
+    answer_cache_threshold: float = Field(default=0.92, gt=0, le=1)
+    answer_cache_ttl_seconds: float = Field(default=86_400, gt=0)
+    whisper_model: str = "small"
     reflection_checker: str = Field(default="lexical", pattern="^(lexical|decision)$")
     reflection_min_confidence: float = Field(default=0.75, ge=0, le=1)
     web_fallback: bool = False

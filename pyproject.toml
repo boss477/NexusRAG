@@ -20,6 +20,7 @@ dependencies = [
 qdrant = ["qdrant-client>=1.12,<2"]
 reranker = ["sentence-transformers>=5.1"]
 vega = ["laya>=0.6"]
+media = ["openai-whisper>=20240930", "opencv-python-headless>=4.10"]
 ocr = [
   "torch>=2.6",
   "torchvision",
