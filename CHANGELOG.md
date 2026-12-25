@@ -37,3 +37,4 @@ One entry per daily slice. The plan for the remaining days is in
 - Day 21: Reflection loop ([notes](docs/day-21-reflection.md))
 - Day 22: OCR, query decomposition and HyDE, parent-child and contextual chunks ([notes](docs/day-22-ocr-query-chunks.md))
 - Day 23: Audio and video, semantic answer cache, access control ([notes](docs/day-23-media-cache-access.md))
+- Day 24: SQL and tabular retrieval, quality gate in CI, prompt-injection defence ([notes](docs/day-24-sql-quality-injection.md))

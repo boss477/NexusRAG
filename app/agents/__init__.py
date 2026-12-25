@@ -38,6 +38,14 @@ from app.agents.grading import (
     LLMGrader,
     make_grade_node,
 )
+from app.agents.injection import (
+    DecisionDetector,
+    GuardMode,
+    InjectionVerdict,
+    PatternDetector,
+    guard_hits,
+    guarded_retrieve,
+)
 from app.agents.laya import DecisionRouter, HttpLayaTransport, LayaDecisionProvider
 from app.agents.query_expansion import (
     HyDEExpander,
@@ -60,7 +68,14 @@ from app.agents.rewrite import (
     RuleBasedRewriter,
     make_rewrite_node,
 )
-from app.agents.router import QueryRouter, Route, RouteDecision, RuleBasedRouter, make_route_node
+from app.agents.router import (
+    QueryRouter,
+    Route,
+    RouteDecision,
+    RuleBasedRouter,
+    make_route_node,
+    make_routed_retrieve,
+)
 from app.agents.vega import SwitchingDecisionProvider, VegaDecisionProvider
 
 __all__ = [
@@ -70,6 +85,7 @@ __all__ = [
     "CorrectionResult",
     "CorrectiveGrader",
     "DecisionAnswer",
+    "DecisionDetector",
     "DecisionGrader",
     "DecisionProvider",
     "DecisionProviderError",
@@ -81,8 +97,10 @@ __all__ = [
     "GradeThresholds",
     "GradedHit",
     "GroundedAnswer",
+    "GuardMode",
     "HttpLayaTransport",
     "HyDEExpander",
+    "InjectionVerdict",
     "LLMDecomposer",
     "LLMGenerator",
     "LLMGrader",
@@ -91,6 +109,7 @@ __all__ = [
     "LexicalGrader",
     "LexicalSupport",
     "MultiQueryRetriever",
+    "PatternDetector",
     "QueryRewriter",
     "QueryRouter",
     "QuestionKind",
@@ -114,11 +133,14 @@ __all__ = [
     "build_router",
     "build_web_client",
     "ground",
+    "guard_hits",
+    "guarded_retrieve",
     "hyde_vector",
     "make_generate_node",
     "make_grade_node",
     "make_reflect_node",
     "make_rewrite_node",
     "make_route_node",
+    "make_routed_retrieve",
     "split_sentences",
 ]

@@ -108,3 +108,19 @@ def make_route_node(router: QueryRouter):
         }
 
     return route_node
+
+
+def make_routed_retrieve(searches: dict[str, Any], *, default: str = "document", k: int = 5):
+    """Graph node: send the active query to the search function for the chosen route.
+
+    ``searches`` maps a route value ("document", "sql", ...) to ``search(query, k)``. A route with
+    no search function falls back to ``default``, so an unbuilt route never stops a query.
+    """
+    if default not in searches:
+        raise ValueError(f"no search function for the default route {default!r}")
+
+    def retrieve_node(state: dict[str, Any]) -> dict[str, Any]:
+        search = searches.get(state.get("route") or default, searches[default])
+        return {"hits": search(state["active_query"], k)}
+
+    return retrieve_node
