@@ -39,6 +39,13 @@ from app.agents.grading import (
     make_grade_node,
 )
 from app.agents.laya import DecisionRouter, HttpLayaTransport, LayaDecisionProvider
+from app.agents.query_expansion import (
+    HyDEExpander,
+    LLMDecomposer,
+    MultiQueryRetriever,
+    RuleBasedDecomposer,
+    hyde_vector,
+)
 from app.agents.reflection import (
     DecisionSupport,
     LexicalSupport,
@@ -75,12 +82,15 @@ __all__ = [
     "GradedHit",
     "GroundedAnswer",
     "HttpLayaTransport",
+    "HyDEExpander",
+    "LLMDecomposer",
     "LLMGenerator",
     "LLMGrader",
     "LLMRewriter",
     "LayaDecisionProvider",
     "LexicalGrader",
     "LexicalSupport",
+    "MultiQueryRetriever",
     "QueryRewriter",
     "QueryRouter",
     "QuestionKind",
@@ -88,6 +98,7 @@ __all__ = [
     "Reflector",
     "Route",
     "RouteDecision",
+    "RuleBasedDecomposer",
     "RuleBasedRewriter",
     "RuleBasedRouter",
     "SentenceCorrector",
@@ -103,6 +114,7 @@ __all__ = [
     "build_router",
     "build_web_client",
     "ground",
+    "hyde_vector",
     "make_generate_node",
     "make_grade_node",
     "make_reflect_node",

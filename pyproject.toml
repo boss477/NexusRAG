@@ -20,6 +20,15 @@ dependencies = [
 qdrant = ["qdrant-client>=1.12,<2"]
 reranker = ["sentence-transformers>=5.1"]
 vega = ["laya>=0.6"]
+ocr = [
+  "torch>=2.6",
+  "torchvision",
+  "transformers==4.52.1",
+  "addict",
+  "einops",
+  "easydict",
+  "pypdfium2>=4.30",
+]
 embeddinggemma = [
   "sentence-transformers>=5.1",
   "transformers>=4.56",
