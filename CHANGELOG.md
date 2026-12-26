@@ -40,3 +40,4 @@ One entry per daily slice. The plan for the remaining days is in
 - Day 24: SQL and tabular retrieval, quality gate in CI, prompt-injection defence ([notes](docs/day-24-sql-quality-injection.md))
 - Day 25: Memory storage and recall, visual page search, MCP server ([notes](docs/day-25-memory-visual-mcp.md))
 - Day 26: Duplicate detection ([notes](docs/day-26-duplicate-detection.md))
+- Day 27: Sleep-phase consolidation ([notes](docs/day-27-consolidation.md))
