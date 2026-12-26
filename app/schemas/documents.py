@@ -14,6 +14,7 @@ class Modality(StrEnum):
     VIDEO = "video"
     TABLE = "table"
     WEB = "web"
+    MEMORY = "memory"
 
 
 class CitationLocation(BaseModel):
