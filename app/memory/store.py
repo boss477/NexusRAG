@@ -20,7 +20,7 @@ import re
 import sqlite3
 import threading
 from collections.abc import Callable, Sequence
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from enum import StrEnum
 from uuid import UUID, uuid4
@@ -130,6 +130,13 @@ class MemoryStore:
 
     def update(self, record: MemoryRecord) -> MemoryRecord:
         with self.lock, self.connection:
+            old = self.get(record.memory_id)
+            if old is None or old.owner != record.owner:
+                raise ValueError("Unknown memory for this owner")
+            if old.text != record.text:
+                vector = self.embeddings.embed_documents([record.text])[0] if self.embeddings else None
+                self.connection.execute("UPDATE memories SET embedding=? WHERE memory_id=?",
+                                        (json.dumps(vector) if vector else None,record.memory_id))
             self.connection.execute(
                 "UPDATE memories SET text=?, importance=?, last_accessed=?, access_count=?, "
                 "superseded_by=?, metadata=?, checksum=? WHERE memory_id=?",
@@ -201,8 +208,11 @@ class MemoryStore:
         if terms:
             with self.lock:
                 rows = self.connection.execute(
-                    "SELECT memory_id FROM memories_fts WHERE memories_fts MATCH ? ORDER BY bm25(memories_fts) LIMIT 50",
-                    (" OR ".join(f'"{t}"' for t in terms),),
+                    "SELECT m.memory_id FROM memories_fts JOIN memories m ON m.memory_id=memories_fts.memory_id "
+                    "WHERE memories_fts MATCH ? AND m.owner=? AND m.superseded_by IS NULL "
+                    + ("AND m.kind IN (" + ",".join("?" for _ in kinds) + ") " if kinds else "")
+                    + "ORDER BY bm25(memories_fts) LIMIT 50",
+                    (" OR ".join(f'"{t}"' for t in terms), owner, *(kind.value for kind in kinds or [])),
                 ).fetchall()
             ranks.append([r[0] for r in rows if r[0] in candidates])
         if self.embeddings:
@@ -227,8 +237,12 @@ class MemoryStore:
         hits.sort(key=lambda h: h.score, reverse=True)
         hits = hits[:k]
         if touch:
-            for hit in hits:
-                self.update(replace(hit.record, last_accessed=now, access_count=hit.record.access_count + 1))
+            with self.lock, self.connection:
+                self.connection.executemany(
+                    "UPDATE memories SET last_accessed=?, access_count=access_count+1 "
+                    "WHERE memory_id=? AND owner=? AND superseded_by IS NULL",
+                    [(_ts(now), hit.record.memory_id, owner) for hit in hits],
+                )
         return hits
 
 
@@ -242,7 +256,9 @@ def memory_chunk(hit: MemoryHit) -> SearchHit:
         modality=Modality.MEMORY,
         ordinal=0,
         metadata={"authority": "memory", "kind": record.kind.value, "owner": record.owner,
-                  "created_at": record.created_at.isoformat()},
+                  "created_at": record.created_at.isoformat(),
+                  "origin":record.source, "memory_id":record.memory_id,
+                  "title":f"Memory ({record.kind.value}) - {record.source} - {record.created_at.date()}"},
     )
     return SearchHit(chunk, hit.score)
 
