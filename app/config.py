@@ -48,6 +48,10 @@ class Settings(BaseSettings):
     tavily_timeout_seconds: float = Field(default=10.0, gt=0)
     grade_relevant_threshold: float = Field(default=0.7, ge=0, le=1)
     grade_irrelevant_threshold: float = Field(default=0.3, ge=0, le=1)
+    rate_limit_per_minute: float = Field(default=120, ge=0)  # 0 turns rate limiting off
+    rate_limit_burst: int = Field(default=30, ge=1)
+    request_timeout_seconds: float = Field(default=30.0, gt=0)
+    metrics_enabled: bool = True
 
     @field_validator("api_prefix")
     @classmethod

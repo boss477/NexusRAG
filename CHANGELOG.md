@@ -42,3 +42,4 @@ One entry per daily slice. The plan for the remaining days is in
 - Day 26: Duplicate detection ([notes](docs/day-26-duplicate-detection.md))
 - Day 27: Sleep-phase consolidation ([notes](docs/day-27-consolidation.md))
 - Day 28: RAGAS and LangSmith ([notes](docs/day-28-ragas-langsmith.md))
+- Day 29: Reliability and operations ([notes](docs/day-29-reliability-operations.md))
