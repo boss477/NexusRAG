@@ -20,6 +20,7 @@ from app.agents.reflection import Reflector, make_reflect_node
 from app.agents.rewrite import RuleBasedRewriter, make_rewrite_node
 from app.agents.router import RuleBasedRouter, make_route_node, make_routed_retrieve
 from app.graph import GraphNodes, build_graph, initial_state
+from app.graph.langsmith import RunSink, traced_runs
 from app.retrieval.keyword import KeywordIndex
 from app.retrieval.semantic import SearchHit
 from app.schemas.documents import DocumentChunk
@@ -56,6 +57,7 @@ class NexusService:
         generator: AnswerGenerator | None = None,
         max_retries: int = 1,
         per_query: int = 5,
+        sink: RunSink | None = None,
     ) -> None:
         self.keyword = KeywordIndex(sqlite3.connect(":memory:", check_same_thread=False))
         self.per_query = per_query
@@ -70,7 +72,7 @@ class NexusService:
             generate=make_generate_node(generator or ExtractiveGenerator()),
             reflect=make_reflect_node(Reflector()),
         )
-        self._run = build_graph(nodes)
+        self._run = traced_runs(build_graph(nodes), sink, name="nexusrag.ask")
 
     def index(self, chunks: Sequence[DocumentChunk]) -> int:
         return self.keyword.upsert(list(chunks))

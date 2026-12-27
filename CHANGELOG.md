@@ -41,3 +41,4 @@ One entry per daily slice. The plan for the remaining days is in
 - Day 25: Memory storage and recall, visual page search, MCP server ([notes](docs/day-25-memory-visual-mcp.md))
 - Day 26: Duplicate detection ([notes](docs/day-26-duplicate-detection.md))
 - Day 27: Sleep-phase consolidation ([notes](docs/day-27-consolidation.md))
+- Day 28: RAGAS and LangSmith ([notes](docs/day-28-ragas-langsmith.md))

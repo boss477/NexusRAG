@@ -12,7 +12,7 @@ Each day adds one tested vertical slice.
   <a href="https://github.com/boss477/NexusRAG/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/boss477/NexusRAG/actions/workflows/tests.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="license: MIT" src="https://img.shields.io/badge/license-MIT-1d3fbf"></a>
   <img alt="python: 3.11+" src="https://img.shields.io/badge/python-3.11%2B-1d3fbf?logo=python&logoColor=white">
-  <a href="docs/30-day-plan.md"><img alt="days built: 27 of 30" src="https://img.shields.io/badge/days%20built-27%20of%2030-e03a2f"></a>
+  <a href="docs/30-day-plan.md"><img alt="days built: 28 of 30" src="https://img.shields.io/badge/days%20built-28%20of%2030-e03a2f"></a>
   <a href="https://boss477.github.io/NexusRAG/"><img alt="website: boss477.github.io" src="https://img.shields.io/badge/website-boss477.github.io-1d3fbf"></a>
 </p>
 
@@ -45,8 +45,9 @@ Each day adds one tested vertical slice.
 | **Memory, visual search, MCP** | Owner-scoped memory with hybrid recall, ColPali-style page search, and an MCP server with search and ask tools | Day 25 |
 | **Duplicate detection** | Exact and near-duplicate checks that stop repeated memories and repeated indexing, with a dry-run cleanup | Day 26 |
 | **Consolidation** | A background pass that merges related memories, summarizes old sessions, reweights importance and flags contradictions | Day 27 |
+| **Evaluation and tracing** | A 24-question set in six kinds, lexical, Laya, Vega, LLM and RAGAS judges compared on labelled answers, and LangSmith traces for every graph run | Day 28 |
 
-Next: RAGAS and LangSmith, reliability, the knowledge-graph route and the release. The full
+Next: reliability, the knowledge-graph route and the release. The full
 plan is in [docs/30-day-plan.md](docs/30-day-plan.md).
 
 ## Planned architecture
@@ -60,7 +61,7 @@ Query -> Router -> Hybrid Retrieval -> Correction -> Generation
 
 ## 30-day roadmap
 
-The detailed plan is in [docs/30-day-plan.md](docs/30-day-plan.md). Days 1 to 27 are complete and published.
+The detailed plan is in [docs/30-day-plan.md](docs/30-day-plan.md). Days 1 to 28 are complete and published.
 From Day 22 the plan also adds query decomposition and HyDE, parent-child and contextual chunks,
 a semantic answer cache, per-user access control, a RAGAS quality gate in CI, prompt-injection
 defence, visual page search, an MCP server, knowledge-graph retrieval and a design write-up.
@@ -84,7 +85,7 @@ Open http://localhost:8000/docs. Semantic search needs a running Qdrant, which
 
 ## Current status
 
-Days 1 to 27 are complete: ingestion, embeddings, semantic and keyword retrieval, RRF fusion, reranking, the LangGraph state, the router and the optional Laya and Vega decision adapters corrective grading, sentence-level correction, query rewriting with a web fallback, grounded generation, reflection, OCR, query decomposition and HyDE, parent-child chunks, audio and video, access control, the answer cache, SQL over tables, the CI quality gate, prompt-injection defence, memory, visual page search, an MCP server, duplicate detection and memory consolidation. Day 27 is documented in [docs/day-27-consolidation.md](docs/day-27-consolidation.md).
+Days 1 to 28 are complete: ingestion, embeddings, semantic and keyword retrieval, RRF fusion, reranking, the LangGraph state, the router and the optional Laya and Vega decision adapters corrective grading, sentence-level correction, query rewriting with a web fallback, grounded generation, reflection, OCR, query decomposition and HyDE, parent-child chunks, audio and video, access control, the answer cache, SQL over tables, the CI quality gate, prompt-injection defence, memory, visual page search, an MCP server, duplicate detection, memory consolidation, model-judged evaluation and LangSmith tracing. Day 28 is documented in [docs/day-28-ragas-langsmith.md](docs/day-28-ragas-langsmith.md).
 
 Decisions are recorded in [docs/](docs/).
 
