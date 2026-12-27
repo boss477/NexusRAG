@@ -29,7 +29,7 @@ from app.service import NexusService
 settings = get_settings()
 configure_logging(settings.log_level)
 logger = logging.getLogger(__name__)
-app = FastAPI(title=settings.app_name, version="0.1.0")
+app = FastAPI(title=settings.app_name, version="1.0.0")
 UNLIMITED_PATHS = frozenset({"/health", "/ready", "/metrics"})
 limiter = RateLimiter(settings.rate_limit_per_minute, settings.rate_limit_burst) if settings.rate_limit_per_minute else None
 

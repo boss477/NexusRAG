@@ -39,7 +39,7 @@ generation, reflection) on the set:
 | Overall | 1.00 | 0.74 | 1.00 | 0.94 |
 | Multi-hop | 1.00 | 0.52 | 1.00 | 0.67 |
 
-- It abstained on all four unanswerable questions and answered 18 of 20 answerable ones.
+- It abstained on all four unanswerable questions and answered 15 of 20 answerable ones (it missed the four paraphrases and one two-part question).
 - It answered none of the paraphrase questions: keyword search cannot match "salary" to
   "salaries are paid", and the reflection check then refuses the weak answer. Dense or hybrid
   retrieval (Days 9 to 12) is the fix; the offline set keeps BM25 so it runs with no model.

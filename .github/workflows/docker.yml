@@ -1,0 +1,40 @@
+name: Docker
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the API image
+        run: docker build -t nexusrag:ci .
+      - name: Start it and wait for the health check
+        run: |
+          docker run -d --name nexusrag -p 8000:8000 nexusrag:ci
+          for i in $(seq 1 30); do
+            curl -fsS http://localhost:8000/health && exit 0
+            sleep 2
+          done
+          docker logs nexusrag
+          exit 1
+      - name: Index a passage, ask a question and read the metrics
+        run: |
+          curl -fsS -X POST http://localhost:8000/api/v1/documents -H 'Content-Type: application/json' \
+            -d '{"text": "Qdrant listens on port 6333 for HTTP.", "source": "qdrant.md"}'
+          answer=$(curl -fsS -X POST http://localhost:8000/api/v1/ask -H 'Content-Type: application/json' \
+            -d '{"question": "Which port does Qdrant use for HTTP?"}')
+          echo "$answer"
+          echo "$answer" | grep -q '"status":"answered"'
+          echo "$answer" | grep -q 6333
+          curl -fsS http://localhost:8000/metrics | grep -q nexusrag_graph_runs_total
+      - name: Show the logs
+        if: always()
+        run: docker logs nexusrag || true

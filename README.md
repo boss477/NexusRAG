@@ -12,7 +12,7 @@ Each day adds one tested vertical slice.
   <a href="https://github.com/boss477/NexusRAG/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/boss477/NexusRAG/actions/workflows/tests.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="license: MIT" src="https://img.shields.io/badge/license-MIT-1d3fbf"></a>
   <img alt="python: 3.11+" src="https://img.shields.io/badge/python-3.11%2B-1d3fbf?logo=python&logoColor=white">
-  <a href="docs/30-day-plan.md"><img alt="days built: 29 of 30" src="https://img.shields.io/badge/days%20built-29%20of%2030-e03a2f"></a>
+  <a href="docs/30-day-plan.md"><img alt="days built: 30 of 30" src="https://img.shields.io/badge/days%20built-30%20of%2030-e03a2f"></a>
   <a href="https://boss477.github.io/NexusRAG/"><img alt="website: boss477.github.io" src="https://img.shields.io/badge/website-boss477.github.io-1d3fbf"></a>
 </p>
 
@@ -48,22 +48,26 @@ Each day adds one tested vertical slice.
 | **Evaluation and tracing** | A 24-question set in six kinds, lexical, Laya, Vega, LLM and RAGAS judges compared on labelled answers, and LangSmith traces for every graph run | Day 28 |
 | **Operations** | Question API, Prometheus metrics with a Grafana dashboard, timeouts, retries, rate limits, structured errors and failure tests | Day 29 |
 | **Knowledge-graph route** | Entities and relations from every passage in SQLite; join questions follow the shortest path between the entities they name | Day 30 |
+| **Release 1.0.0** | End-to-end tests, a Docker image checked in CI, configuration docs and the design write-up | Day 30 |
 
-Next: the release checks, the design write-up and the v1 tag. The full
-plan is in [docs/30-day-plan.md](docs/30-day-plan.md).
+All thirty days are built. The design write-up with the measured numbers is in
+[docs/design.md](docs/design.md), and every setting is in [docs/configuration.md](docs/configuration.md).
 
-## Planned architecture
+## Architecture
 
 ```text
-Query -> Router -> Hybrid Retrieval -> Correction -> Generation
-                                      ^              |
-                                      |              v
-                              Web fallback <- Reflection -> Grounding
+question -> route -> retrieve (document | sql | multimodal | web | memory | graph) -> injection guard
+         -> grade passages and sentences -> generate a cited answer -> reflect -> answer
+                     |                                                  |
+                     +--- nothing relevant: rewrite and retry <---------+--- unsupported
+                     +--- retries spent: web search, or abstain
 ```
+
+The design choices and numbers are in [docs/design.md](docs/design.md).
 
 ## 30-day roadmap
 
-The detailed plan is in [docs/30-day-plan.md](docs/30-day-plan.md). Days 1 to 29 are complete and published.
+The detailed plan is in [docs/30-day-plan.md](docs/30-day-plan.md). All 30 days are complete and published, and NexusRAG 1.0.0 is the first release.
 From Day 22 the plan also adds query decomposition and HyDE, parent-child and contextual chunks,
 a semantic answer cache, per-user access control, a RAGAS quality gate in CI, prompt-injection
 defence, visual page search, an MCP server, knowledge-graph retrieval and a design write-up.
@@ -77,8 +81,18 @@ python -m venv .venv
 pip install -e ".[dev,qdrant]"
 copy .env.example .env       # Windows
 # cp .env.example .env       # Linux/macOS
-docker compose up -d         # Qdrant and Redis
+docker compose up -d qdrant redis
 uvicorn app.main:app --reload
+```
+
+Or run everything in Docker with `docker compose up -d` (add `--profile ops` for Prometheus on
+port 9090 and Grafana on port 3000). Then index a passage and ask:
+
+```bash
+curl -X POST localhost:8000/api/v1/documents -H 'Content-Type: application/json' \
+  -d '{"text": "Qdrant listens on port 6333 for HTTP.", "source": "qdrant.md"}'
+curl -X POST localhost:8000/api/v1/ask -H 'Content-Type: application/json' \
+  -d '{"question": "Which port does Qdrant use for HTTP?"}'
 ```
 
 Open http://localhost:8000/docs. Semantic search needs a running Qdrant, which
@@ -87,7 +101,7 @@ Open http://localhost:8000/docs. Semantic search needs a running Qdrant, which
 
 ## Current status
 
-Days 1 to 29 are complete: ingestion, embeddings, semantic and keyword retrieval, RRF fusion, reranking, the LangGraph state, the router and the optional Laya and Vega decision adapters corrective grading, sentence-level correction, query rewriting with a web fallback, grounded generation, reflection, OCR, query decomposition and HyDE, parent-child chunks, audio and video, access control, the answer cache, SQL over tables, the CI quality gate, prompt-injection defence, memory, visual page search, an MCP server, duplicate detection, memory consolidation, model-judged evaluation, LangSmith tracing, and operations with a question API. Day 29 is documented in [docs/day-29-reliability-operations.md](docs/day-29-reliability-operations.md), and the knowledge-graph route from Day 30 in [docs/day-30-graph-retrieval.md](docs/day-30-graph-retrieval.md).
+All 30 days are complete: ingestion, embeddings, semantic and keyword retrieval, RRF fusion, reranking, the LangGraph state, the router and the optional Laya and Vega decision adapters corrective grading, sentence-level correction, query rewriting with a web fallback, grounded generation, reflection, OCR, query decomposition and HyDE, parent-child chunks, audio and video, access control, the answer cache, SQL over tables, the CI quality gate, prompt-injection defence, memory, visual page search, an MCP server, duplicate detection, memory consolidation, model-judged evaluation, LangSmith tracing, operations with a question API, and a knowledge-graph route. Day 30 and the 1.0.0 release are documented in [docs/day-30-graph-retrieval.md](docs/day-30-graph-retrieval.md), and the design write-up in [docs/design.md](docs/design.md).
 
 Decisions are recorded in [docs/](docs/).
 

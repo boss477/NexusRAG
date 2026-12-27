@@ -34,9 +34,16 @@ JOINS = [
 ]
 
 
-def _chunks() -> list[DocumentChunk]:
+def _build() -> list[DocumentChunk]:
     return [DocumentChunk(document_id=uuid4(), text=text, source=f"{key}.md", modality=Modality.TEXT,
                           ordinal=0, metadata={"key": key}) for key, text in ORG.items()]
+
+
+CHUNKS = _build()
+
+
+def _chunks() -> list[DocumentChunk]:
+    return list(CHUNKS)
 
 
 @pytest.fixture
@@ -89,14 +96,17 @@ def test_graph_beats_keyword_search_on_joins(graph) -> None:
     assert recall(keyword.search) < recall(graph.search)
 
 
-def test_fallback_only_when_the_graph_finds_nothing(graph) -> None:
+def test_graph_hits_are_fused_with_keyword_hits(graph) -> None:
     keyword = KeywordIndex(sqlite3.connect(":memory:"))
     keyword.upsert(_chunks())
     assert graph.search("Is parking free on Fridays?") == []
     search = make_graph_search(graph, keyword.search)
     assert search("Is parking free on Fridays?", 1)[0].chunk.metadata["key"] == "parking"
-    joined = search("Who manages the team that owns the Billing Service?", 4)
-    assert all("graph_path" in h.chunk.metadata for h in joined)  # graph evidence is not padded
+    joined = search("Who manages the team that owns the Billing Service?", 5)
+    keys = [h.chunk.metadata["key"] for h in joined]
+    assert keys[:2] == ["owns", "priya"]  # found by both retrievers, so fused first
+    assert sum("graph_path" not in h.chunk.metadata for h in joined) <= 1  # at most one keyword-only extra
+    assert make_graph_search(graph)("Is parking free on Fridays?", 3) == []
 
 
 def test_reindexing_a_chunk_replaces_its_edges() -> None:

@@ -269,17 +269,32 @@ class KnowledgeGraph:
 
 
 def make_graph_search(graph: KnowledgeGraph, fallback: Callable[[str, int], Sequence[SearchHit]] | None = None,
-                      *, max_hops: int = 3) -> Callable[[str, int], list[SearchHit]]:
-    """Graph evidence when the question names known entities; otherwise ``fallback`` (keyword search).
+                      *, max_hops: int = 3, extra: int = 1) -> Callable[[str, int], list[SearchHit]]:
+    """Graph evidence fused with ``fallback`` (usually keyword search) by Reciprocal Rank Fusion.
 
-    The fallback does not pad graph results: unrelated keyword hits would only compete with the
-    path's passages during grading and generation.
+    When the question names known entities, the graph's passages and the fallback's are fused
+    with RRF, so a passage both find ranks first. Only ``extra`` passages that the graph did not
+    find are kept: more would compete with the path's passages during grading and generation.
+    When the graph finds nothing, the fallback's results are returned as they are.
     """
+    from app.retrieval.hybrid import rrf_fuse
 
     def search(query: str, k: int = 5) -> list[SearchHit]:
         hits = graph.search(query, k, max_hops)
-        if not hits and fallback is not None:
-            hits = list(fallback(query, k))
-        return hits
+        if fallback is None:
+            return hits
+        if not hits:
+            return list(fallback(query, k))
+        on_path = {str(h.chunk.chunk_id) for h in hits}
+        # The graph list comes last so its labelled chunks (with graph_path) win on duplicates.
+        fused = rrf_fuse([list(fallback(query, k)), hits], limit=k + len(hits))
+        kept, outside = [], 0
+        for hit in fused:
+            if str(hit.chunk.chunk_id) in on_path:
+                kept.append(hit)
+            elif outside < extra:
+                kept.append(hit)
+                outside += 1
+        return kept[:k]
 
     return search

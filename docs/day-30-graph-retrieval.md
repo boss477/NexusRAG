@@ -1,8 +1,7 @@
-# Day 30 — Graph retrieval (part 1 of the release day)
+# Day 30 — Graph retrieval and release
 
-Day 30 adds a knowledge-graph route for questions that join facts across documents, then the
-release. This part covers the graph route; the release checks, design write-up and tag follow
-in part 2.
+Day 30 adds a knowledge-graph route for questions that join facts across documents, then
+releases NexusRAG 1.0.0. The graph route was built on Dec 27 and the release on Dec 28.
 
 ## Why a graph route
 
@@ -31,8 +30,10 @@ then guess. The two passages are linked only through the entity they share, Paym
 - **Results.** The chunks along the path come back as ordinary search hits, in path order, each
   labelled with its `graph_path` (for example `Payments -[owns]- Billing Service`) and hop count.
   Grading, generation and citations work unchanged.
-- **Fallback.** A question that names no known entity goes to keyword search. Graph evidence is
-  not padded with keyword hits, which would only compete with the path's passages.
+- **Fusion and fallback.** Graph hits are fused with keyword hits by Reciprocal Rank Fusion, so a
+  passage both find ranks first, and at most one keyword-only passage is kept beside the path
+  (more would compete with it during grading). A question that names no known entity goes to
+  keyword search alone.
 - **Routing.** The router has a new `graph` route for relational questions ("the team that
   owns", "reports to", "depends on", "connected to", "in charge of"). It is checked last, so ties
   still go to the existing routes. `NexusService` (and so the API and the MCP server) indexes
@@ -60,3 +61,19 @@ answered with "Priya Raman", citing both passages.
   signature.
 - A one-word entity must be capitalized in the question to match, so a sentence-initial word
   such as "Parking" is not mistaken for a name when the question says "parking".
+
+## Release
+
+- **End-to-end tests** (`tests/test_end_to_end.py`): one service behind the HTTP API and the MCP
+  tools. A document question is answered with its citation, a join question goes through the
+  graph and cites both passages, an unanswerable question abstains, an injected passage never
+  reaches the answer, text indexed through MCP is answerable through the API, and the metrics
+  record the session.
+- **Docker.** A `Dockerfile` (Python 3.12 slim, non-root user, health check) and an `api` service in
+  `docker-compose.yml` next to Qdrant and Redis; Prometheus now scrapes `api:8000`. A new
+  `Docker` workflow builds the image on every push and tag, starts it, waits for `/health`,
+  indexes a passage, asks a question through `/api/v1/ask` and reads `/metrics`.
+- **Documentation.** [configuration.md](configuration.md) lists every setting with its default and
+  the model choices; [design.md](design.md) is the design write-up with the measured numbers and
+  known limitations.
+- **Version 1.0.0** in `pyproject.toml` and the API, and a 1.0.0 section in the changelog.

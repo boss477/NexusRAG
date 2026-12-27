@@ -3,11 +3,20 @@
 One entry per daily slice. The plan for the remaining days is in
 [docs/30-day-plan.md](docs/30-day-plan.md).
 
-## Unreleased
+## 1.0.0 — 2026-12-28
+
+The first release: all thirty days of the plan. Highlights: corrective, sentence-level RAG on a
+LangGraph loop; hybrid dense and BM25 retrieval with RRF and reranking; routes for documents,
+tables, images and media, the web, memory and a knowledge graph; Laya and Vega decisions with
+abstention; reflection; prompt-injection defence; per-user access control and an answer cache;
+memory with deduplication and consolidation; an MCP server; RAGAS-style evaluation with a CI
+quality gate and LangSmith tracing; a question API with metrics, rate limits and a Docker image.
+See [docs/design.md](docs/design.md).
 
 ### Added
 
 - MIT license, community files, a test workflow and a project page published to GitHub Pages.
+- Day 30: end-to-end tests, a Dockerfile and Docker CI workflow, configuration docs and the design write-up.
 
 ## Days 1 to 12
 
@@ -43,4 +52,4 @@ One entry per daily slice. The plan for the remaining days is in
 - Day 27: Sleep-phase consolidation ([notes](docs/day-27-consolidation.md))
 - Day 28: RAGAS and LangSmith ([notes](docs/day-28-ragas-langsmith.md))
 - Day 29: Reliability and operations ([notes](docs/day-29-reliability-operations.md))
-- Day 30 (part 1): Knowledge-graph retrieval route ([notes](docs/day-30-graph-retrieval.md))
+- Day 30: Graph retrieval and release ([notes](docs/day-30-graph-retrieval.md))

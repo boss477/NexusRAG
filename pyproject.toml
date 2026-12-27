@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nexusrag"
-version = "0.1.0"
+version = "1.0.0"
 description = "Production agentic corrective multimodal RAG built incrementally over 30 days."
 requires-python = ">=3.11"
 dependencies = [

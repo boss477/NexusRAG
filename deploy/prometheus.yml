@@ -5,5 +5,5 @@ scrape_configs:
   - job_name: nexusrag
     metrics_path: /metrics
     static_configs:
-      # The API runs on the host (uvicorn app.main:app --port 8000); change this if it runs elsewhere.
-      - targets: ["host.docker.internal:8000"]
+      # "api" is the compose service; use host.docker.internal:8000 when the API runs on the host.
+      - targets: ["api:8000"]
