@@ -47,8 +47,9 @@ Each day adds one tested vertical slice.
 | **Consolidation** | A background pass that merges related memories, summarizes old sessions, reweights importance and flags contradictions | Day 27 |
 | **Evaluation and tracing** | A 24-question set in six kinds, lexical, Laya, Vega, LLM and RAGAS judges compared on labelled answers, and LangSmith traces for every graph run | Day 28 |
 | **Operations** | Question API, Prometheus metrics with a Grafana dashboard, timeouts, retries, rate limits, structured errors and failure tests | Day 29 |
+| **Knowledge-graph route** | Entities and relations from every passage in SQLite; join questions follow the shortest path between the entities they name | Day 30 |
 
-Next: the knowledge-graph route and the release. The full
+Next: the release checks, the design write-up and the v1 tag. The full
 plan is in [docs/30-day-plan.md](docs/30-day-plan.md).
 
 ## Planned architecture
@@ -86,7 +87,7 @@ Open http://localhost:8000/docs. Semantic search needs a running Qdrant, which
 
 ## Current status
 
-Days 1 to 29 are complete: ingestion, embeddings, semantic and keyword retrieval, RRF fusion, reranking, the LangGraph state, the router and the optional Laya and Vega decision adapters corrective grading, sentence-level correction, query rewriting with a web fallback, grounded generation, reflection, OCR, query decomposition and HyDE, parent-child chunks, audio and video, access control, the answer cache, SQL over tables, the CI quality gate, prompt-injection defence, memory, visual page search, an MCP server, duplicate detection, memory consolidation, model-judged evaluation, LangSmith tracing, and operations with a question API. Day 29 is documented in [docs/day-29-reliability-operations.md](docs/day-29-reliability-operations.md).
+Days 1 to 29 are complete: ingestion, embeddings, semantic and keyword retrieval, RRF fusion, reranking, the LangGraph state, the router and the optional Laya and Vega decision adapters corrective grading, sentence-level correction, query rewriting with a web fallback, grounded generation, reflection, OCR, query decomposition and HyDE, parent-child chunks, audio and video, access control, the answer cache, SQL over tables, the CI quality gate, prompt-injection defence, memory, visual page search, an MCP server, duplicate detection, memory consolidation, model-judged evaluation, LangSmith tracing, and operations with a question API. Day 29 is documented in [docs/day-29-reliability-operations.md](docs/day-29-reliability-operations.md), and the knowledge-graph route from Day 30 in [docs/day-30-graph-retrieval.md](docs/day-30-graph-retrieval.md).
 
 Decisions are recorded in [docs/](docs/).
 

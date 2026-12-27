@@ -43,3 +43,4 @@ One entry per daily slice. The plan for the remaining days is in
 - Day 27: Sleep-phase consolidation ([notes](docs/day-27-consolidation.md))
 - Day 28: RAGAS and LangSmith ([notes](docs/day-28-ragas-langsmith.md))
 - Day 29: Reliability and operations ([notes](docs/day-29-reliability-operations.md))
+- Day 30 (part 1): Knowledge-graph retrieval route ([notes](docs/day-30-graph-retrieval.md))

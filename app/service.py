@@ -22,6 +22,7 @@ from app.agents.router import RuleBasedRouter, make_route_node, make_routed_retr
 from app.graph import GraphNodes, build_graph, initial_state
 from app.graph.langsmith import RunSink, traced_runs
 from app.retrieval.keyword import KeywordIndex
+from app.retrieval.knowledge_graph import KnowledgeGraph, make_graph_search
 from app.retrieval.semantic import SearchHit
 from app.schemas.documents import DocumentChunk
 
@@ -63,7 +64,12 @@ class NexusService:
         self.per_query = per_query
         self.max_retries = max_retries
         grader = CorrectiveGrader([LexicalGrader()], GradeThresholds(relevant=0.6, irrelevant=0.2))
-        searches: dict[str, Search] = {"document": self.keyword.search, **(extra_routes or {})}
+        self.graph = KnowledgeGraph()
+        searches: dict[str, Search] = {
+            "document": self.keyword.search,
+            "graph": make_graph_search(self.graph, self.keyword.search),
+            **(extra_routes or {}),
+        }
         nodes = GraphNodes(
             route=make_route_node(RuleBasedRouter()),
             retrieve=guarded_retrieve(make_routed_retrieve(searches, k=per_query), PatternDetector()),
@@ -75,7 +81,9 @@ class NexusService:
         self._run = traced_runs(build_graph(nodes), sink, name="nexusrag.ask")
 
     def index(self, chunks: Sequence[DocumentChunk]) -> int:
-        return self.keyword.upsert(list(chunks))
+        chunks = list(chunks)
+        self.graph.add(chunks)
+        return self.keyword.upsert(chunks)
 
     def search(self, query: str, k: int = 5) -> list[SearchHit]:
         return self.keyword.search(query, k)

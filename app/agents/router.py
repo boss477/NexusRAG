@@ -18,6 +18,7 @@ class Route(StrEnum):
     WEB = "web"
     MULTIMODAL = "multimodal"
     MEMORY = "memory"
+    GRAPH = "graph"
 
 
 @dataclass(frozen=True)
@@ -70,6 +71,16 @@ RULES: tuple[tuple[Route, re.Pattern[str]], ...] = (
         _words(
             r"latest", r"today", r"news", r"current(?:ly)?", r"right now", r"this week",
             r"recent(?:ly)?", r"live", r"stock price", r"weather", r"20[2-9]\d",
+        ),
+    ),
+    # Questions that join facts through a shared entity. Last, so ties go to the routes above.
+    (
+        Route.GRAPH,
+        _words(
+            r"(?:team|person|group|service|project|company|vendor|system|manager|owner)s? (?:that|who|which)",
+            r"reports? to", r"managed by", r"owned by", r"run by", r"depends? on", r"depend(?:s|ing)? upon",
+            r"related to", r"connected to", r"relationship", r"linked to", r"works? (?:with|for)",
+            r"responsible for", r"in charge of",
         ),
     ),
 )
