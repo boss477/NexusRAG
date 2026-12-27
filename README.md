@@ -104,3 +104,12 @@ The reranker tests inject a fake scorer and the Laya and Vega tests fake transpo
 ## Contributing and license
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). NexusRAG is released under the [MIT License](LICENSE).
+
+## Portable memory evidence
+
+Run `python -m app.memory.evidence memory.sqlite --owner alice` against a trusted
+local database. The command opens SQLite read-only and prints plaintext JSON,
+including older versions. Pipe it directly into the BrainVault evidence packer.
+The owner is a local filter, not authentication. Use stable topic and value
+metadata for explicit conflict checks. Citation labels now include the original
+source and creation date. The chunk ID identifies the exact memory.
